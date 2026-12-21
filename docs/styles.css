@@ -1,0 +1,146 @@
+@font-face {
+  font-family: Barlow Condensed;
+  src: url("assets/type/BarlowCondensed_700Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --base: #0c0d0e;
+  --panel: #181a1c;
+  --ink: #eef0e9;
+  --muted: #abb1b0;
+  --rule: #383c3e;
+  --signal: #a1ff54;
+  --display: "Barlow Condensed", Impact, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+}
+* {box-sizing: border-box}
+body {
+  margin: 0; color: var(--ink); background: var(--base);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+body::before {
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background-image: url("assets/backplane.svg");
+  background-position: top right;
+}
+a {color:inherit}
+a:focus-visible {outline:3px solid var(--signal); outline-offset:3px}
+::selection {background:var(--signal); color:#10120e}
+.wrap {width:min(1056px, 91%); margin-inline:auto}
+.mast {border-bottom:1px solid var(--rule); background:#101112}
+.bar, nav, .identity, .foot {display:flex; align-items:center}
+.bar, .foot {justify-content:space-between}
+.bar {min-height:52px}
+.identity {gap:14px; font:700 .82rem var(--mono); letter-spacing:.025em}
+.identity img {border-right:1px solid var(--rule); padding-right:12px; width:54px}
+nav {gap:24px; font: .875rem var(--mono)}
+.bar a {text-decoration:none}
+nav a:hover, .text-link:hover {color:var(--signal)}
+.intro {display:flex; justify-content:space-between; align-items:center; gap:18px; padding:28px 0 24px}
+h1,h2,h3,p,figure,dl,dd {margin:0}
+h1,h2,h3 {line-height:1.02}
+h1,.card-copy h2,.card-copy h3,.overview h2,.evidence h3 {
+  font-family:var(--display); font-weight:700; text-transform:uppercase;
+}
+h1 {font-size:clamp(3.4rem,6.7vw,5.5rem); letter-spacing:-.035em}
+.intro-note {font: .83rem/1.55 var(--mono); color:var(--muted); padding-left:16px; border-left:2px solid #586450}
+.intro-note strong,.intro-note span {display:block}
+.intro-note strong {color:var(--ink)}
+.card {color:inherit; text-decoration:none; display:grid; min-width:0; position:relative; background:var(--panel)}
+.card-copy {min-width:0}
+.eyebrow, .drawing-id, dt,.section-label,.read,.text-link,.foot,figcaption {font-family:var(--mono)}
+.eyebrow,.section-label,dt,.drawing-id {text-transform:uppercase; font-size:.77rem; letter-spacing:.09em}
+.eyebrow, .drawing-id {color:#c0c7c1}
+.flagship {grid-template-columns:.94fr 1.06fr; border:1px solid #52595a; background:#1a1c1e}
+.flagship::after {content:""; position:absolute; pointer-events:none; width:38px; height:3px; background:var(--signal); top:-1px; left:-1px}
+.flagship .card-copy {grid-area:1/1; padding:24px 28px}
+.flagship .eyebrow {color:var(--signal)}
+.card-copy h2 {font-size:clamp(2.5rem, 4.4vw, 4rem); max-width:12ch; margin:10px 0}
+.card-copy p,.overview p,.lede,.about p {color:var(--muted); max-width:59ch}
+.flagship .card-copy p {max-width:43ch}
+.read {display:inline-flex; align-items:center; font-weight:600; font-size:.82rem; gap:9px}
+.flagship .read {
+  padding:7px 17px; margin-top:16px; background:var(--signal); color:#10150c;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%);
+}
+.card:hover .read {text-decoration:underline; text-underline-offset:3px}
+.drawing {position:relative; display:grid; place-items:center; overflow:hidden; background:#141719}
+.drawing img {display:block; width:100%; height:100%; object-fit:contain}
+.flagship .drawing {grid-area:1/2; border-left:1px solid var(--rule)}
+.drawing-id {position:absolute; bottom:10px; right:12px; font-size:.75rem; color:#b5bdb9; background:#17191b; padding:0 4px}
+.specs {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); background:#121415; border-top:1px solid var(--rule)}
+.flagship .specs {grid-column:1/-1}
+.specs div {padding:8px 15px; border-right:1px solid var(--rule); min-width:0}
+.specs div:last-child {border:0}
+dt {color:#a3aca9; font-size:.75rem}
+dd {font:600 .94rem/1.6 var(--mono); overflow-wrap:anywhere}
+.section-label {font-size:.88rem; letter-spacing:.12em; display:flex; align-items:center; gap:14px; margin:25px 0 12px}
+.section-label::before {content:""; width:14px; height:8px; background:var(--signal); transform:skew(-27deg)}
+.section-label::after {content:""; flex:1; height:1px; background:var(--rule)}
+.cards {display:grid; gap:7px}
+.cards .card {grid-template-columns:136px minmax(0,1.16fr) minmax(0,1fr); border:1px solid var(--rule)}
+.cards .card-copy {padding:12px 16px}
+.cards h3 {font-size:clamp(1.45rem,2.3vw,2.05rem); margin:4px 0}
+.cards .read {color:var(--signal); margin-top:4px}
+.cards .card-copy p {display:none}
+.cards .drawing {border-right:1px solid var(--rule)}
+.cards .drawing-id {left:5px; bottom:3px; right:auto}
+.cards .specs {grid-template-columns:1fr 1fr; border:0; border-left:1px solid var(--rule); align-content:center; gap:3px 0; padding:5px}
+.cards .specs div {padding:2px 9px; border:0}
+.cards .specs dt,.cards .specs dd {display:inline; line-height:1.4}
+.cards .specs dt {margin-right:6px}
+.cards .specs dd {font-size:.85rem}
+.card:hover {border-color:#8eae78}
+.about {padding-top:4px}
+.about p {max-width:76ch}
+.foot {margin-top:28px; border-top:1px solid var(--rule); color:var(--muted); padding:14px 0; font-size:.78rem}
+.text-link {display:inline-block; color:var(--signal); margin:8px 16px 8px 0; text-underline-offset:4px; font-size:.88rem}
+.record {padding-top:16px}
+.record > .eyebrow {margin:17px 0 5px; color:var(--signal)}
+.record h1 {font-size:clamp(2.8rem,6vw,4.75rem)}
+.lede {margin:10px 0 15px}
+.record > .specs {border:1px solid var(--rule)}
+.overview {display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:24px; margin-top:20px}
+.overview h2 {font-size:1.8rem; margin:0 0 5px}
+.overview p + h2 {margin-top:16px}
+figure img {display:block; width:100%}
+figcaption {color:var(--muted); font-size:.78rem; margin-top:4px}
+.evidence {list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; counter-reset:stage}
+.evidence li {counter-increment:stage; border:1px solid var(--rule); background:var(--panel); padding:14px}
+.evidence h3 {font-size:1.48rem; margin-bottom:8px}
+.evidence h3::before {content:counter(stage,decimal-leading-zero) " / "; color:var(--signal); font:.8rem var(--mono)}
+.empty {border-top:1px dashed #58605b; padding-top:10px; display:grid; gap:4px}
+.empty strong {font-weight:500}
+.skip {position:absolute; top:-6rem; left:10px; background:#171919; padding:8px; z-index:4}
+.skip:focus {top:7px}
+@media(max-width:780px) {
+  .cards .card {grid-template-columns:115px 1fr 160px}
+  .cards .specs {display:block}
+  .cards .specs div {line-height:1.1}
+  .flagship .card-copy {padding:18px}
+}
+@media(max-width:600px) {
+  .wrap {width:92%}
+  .intro {display:block; padding:18px 0}
+  .intro-note {margin-top:7px; padding:0; border:0; font-size:.78rem}
+  .intro-note strong,.intro-note span {display:inline}
+  .intro-note strong::after {content:" / "}
+  nav {gap:12px}
+  .identity {font-size:.75rem; gap:8px}
+  .identity img {width:41px; padding-right:7px}
+  .flagship {grid-template-columns:1fr}
+  .flagship .drawing {grid-area:1/1; height:155px; border:0; border-bottom:1px solid var(--rule)}
+  .flagship .card-copy {grid-area:2/1}
+  .card-copy h2 {max-width:none; margin:7px 0}
+  .specs div {padding:5px 7px}
+  .specs dt {font-size:.74rem; letter-spacing:0}
+  dd {font-size:.82rem}
+  .cards .card {grid-template-columns:91px 1fr}
+  .cards .card-copy {padding:10px}
+  .cards .specs {grid-column:1/-1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-left:0; border-top:1px solid var(--rule); padding:4px 0}
+  .cards .specs div {padding:3px 5px}
+  .cards .specs dt,.cards .specs dd {display:block; overflow-wrap:anywhere}
+  .overview,.evidence {grid-template-columns:1fr}
+}
